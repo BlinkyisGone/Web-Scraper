@@ -1,0 +1,17 @@
+{
+  "name": "web-scraper-cli",
+  "version": "1.0.0",
+  "description": "My first web scraper built for learning how to use node.js",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Kailyn S.",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.18.1",
+    "cheerio": "^1.2.0"
+  }
+}
