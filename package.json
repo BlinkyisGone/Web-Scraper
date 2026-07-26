@@ -12,6 +12,15 @@
   "type": "module",
   "dependencies": {
     "axios": "^1.18.1",
-    "cheerio": "^1.2.0"
-  }
+    "cheerio": "^1.2.0",
+    "json-2-csv": "^5.5.11"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlinkyisGone/Web-Scraper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BlinkyisGone/Web-Scraper/issues"
+  },
+  "homepage": "https://github.com/BlinkyisGone/Web-Scraper#readme"
 }

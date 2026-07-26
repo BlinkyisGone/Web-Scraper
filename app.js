@@ -1,6 +1,8 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 import * as fs from 'node:fs/promises';
+import { json2csv } from 'json-2-csv';
+import path from 'node:path';
 
 async function fetchPage(url){
 
@@ -194,6 +196,37 @@ async function searchData(outputPath, searchTerm) {
     }
 }
 
+async function downloadData(dataFile) {
+    try{
+        const file = await fs.readFile(dataFile, 'utf8');
+        const data = JSON.parse(file);
+
+        if(!Array.isArray(data)) {
+            throw new Error("Expected JSON data to be an array");
+        }
+
+        if (data.length === 0) {
+            console.log("No data to export");
+            return;
+        }
+
+        const flattened = data.map(item => ({
+            title: item.title,
+            headings: item.headings?.join(' | ') ?? '',
+            links: item.links?.map(link => `${link.text} (${link.href})`).join(' | ') ?? ''
+        }));
+
+        const csvString = await json2csv(flattened);
+        const outputName = path.basename(dataFile, '.json') + '.csv';
+        console.log(outputName);
+        await fs.writeFile(outputName, csvString, 'utf8');
+
+        console.log(`Success! CSV saved to ${outputName}`);
+    } catch (error) {
+        console.error(`Could not download JSON data from ${dataFile}, ${error.message}`);
+    }
+}
+
 const command = process.argv[2];
 const arg1 = process.argv[3];
 const arg2 = process.argv[4];
@@ -242,6 +275,13 @@ switch (command) {
             searchData(arg1, arg2);
         }
         break;
+
+    case "download":
+        if (!arg1) {
+            console.log("Please enter a data file you would like to download data from");
+        } else {
+            downloadData(arg1);
+        }
 
     default:
         console.log(`Unknown command: ${command}`);
